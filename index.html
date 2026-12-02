@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Introduction to AI — Practice Quiz</title>
+  <meta name="description" content="Interactive practice quiz for Introduction to AI, Lectures 1–5: multiple choice and true/false with instant feedback.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-head">
+    <span class="brand">AI Practice Quiz</span>
+    <span class="site-sub">Introduction to AI · Lectures 1–5</span>
+  </header>
+
+  <main class="wrap">
+
+    <!-- 1. Setup -->
+    <section id="screen-setup" class="screen" aria-labelledby="setup-title">
+      <h1 id="setup-title" class="display">Pick what to practise</h1>
+      <p class="lead">Answer a question and you see right away whether it was correct. Missed questions can be retried until none are left.</p>
+
+      <form id="setup-form" class="panel" novalidate>
+        <fieldset>
+          <legend>Question type</legend>
+          <div id="type-options" class="check-list"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Lectures</legend>
+          <div id="lecture-options" class="check-list"></div>
+        </fieldset>
+
+        <label class="check check-single">
+          <input id="opt-shuffle" type="checkbox" checked>
+          <span class="check-label">Shuffle question order</span>
+        </label>
+
+        <div class="form-foot">
+          <span id="setup-count" class="count" aria-live="polite"></span>
+          <button id="btn-start" type="submit" class="btn btn-primary">Start quiz</button>
+        </div>
+      </form>
+
+      <p class="hint">Shortcuts during the quiz: <kbd>A</kbd>–<kbd>D</kbd> or <kbd>1</kbd>–<kbd>4</kbd> to answer, <kbd>T</kbd> / <kbd>F</kbd> for true/false, <kbd>Enter</kbd> for the next question.</p>
+    </section>
+
+    <!-- 2. Quiz -->
+    <section id="screen-quiz" class="screen" aria-label="Quiz" hidden>
+      <div class="quiz-top">
+        <div id="strip" class="strip" aria-hidden="true"></div>
+        <div class="status-row">
+          <span id="progress-text" class="status-main"></span>
+          <span id="score-live" class="status-side"></span>
+        </div>
+        <div class="status-row">
+          <span id="round-label" class="round"></span>
+          <button id="btn-quit" type="button" class="link-btn">Quit</button>
+        </div>
+      </div>
+
+      <article class="card">
+        <p class="meta"><span id="q-lecture"></span><span class="meta-sep" aria-hidden="true"></span><span id="q-type"></span></p>
+        <h2 id="q-text" class="question" tabindex="-1"></h2>
+        <ul id="options" class="options"></ul>
+
+        <div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
+
+        <div class="card-foot">
+          <button id="btn-next" type="button" class="btn btn-primary" hidden>Next question</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- 3. Result -->
+    <section id="screen-result" class="screen" aria-labelledby="result-title" hidden>
+      <h1 id="result-title" class="display" tabindex="-1"></h1>
+
+      <div class="score-block">
+        <span id="result-score" class="score-num"></span>
+        <span id="result-percent" class="score-pct"></span>
+      </div>
+      <p id="result-note" class="lead"></p>
+
+      <ul id="result-rounds" class="rounds" aria-label="Score per round"></ul>
+
+      <details id="missed-box" class="missed" open>
+        <summary id="missed-summary"></summary>
+        <ol id="missed-list" class="missed-list"></ol>
+      </details>
+
+      <div class="actions">
+        <button id="btn-retry" type="button" class="btn btn-primary">Retry missed questions</button>
+        <button id="btn-restart" type="button" class="btn btn-secondary">Retake the whole quiz</button>
+        <button id="btn-setup" type="button" class="btn btn-ghost">Change selection</button>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="data/questions.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
